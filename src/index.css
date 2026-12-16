@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FDFCFA;
+  --color-ink: #171614;
+  --color-ink-muted: #57534E;
+  --color-accent: #C25E18;
+  --color-accent-bright: #E57F2A;
+  --color-sun-top: #EFC982;
+  --color-sun-mid: #F6DFB0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 10px 36px -12px rgba(23, 22, 20, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.glass-surface-warm {
+  background: rgba(255, 252, 246, 0.62);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 12px 40px -14px rgba(154, 82, 24, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Warm honey-gold studio backdrop harmonized with the 3D textured fox render */
+.hero-sunlit-bg {
+  background:
+    radial-gradient(64% 56% at 74% 38%, rgba(246, 222, 174, 0.92) 0%, rgba(239, 201, 130, 0.45) 45%, rgba(253, 252, 250, 0) 78%),
+    linear-gradient(180deg, #ECC47B 0%, #F4D9A2 34%, #FBF3E4 72%, #FDFCFA 100%);
+}
+
+.footer-sunlit-bg {
+  background:
+    radial-gradient(60% 70% at 82% 85%, rgba(239, 201, 130, 0.48) 0%, rgba(246, 223, 176, 0.24) 50%, rgba(253, 252, 250, 0) 80%),
+    linear-gradient(180deg, #FDFCFA 0%, #FAF6EE 55%, #F6EAD4 100%);
+}
+
+/* Soft feathered edge mask so the 3D textured fox melts seamlessly into the hero background */
+.fox-studio-feather {
+  mask-image: radial-gradient(ellipse 56% 52% at 50% 49%, #000000 62%, rgba(0, 0, 0, 0.85) 75%, transparent 99%);
+  -webkit-mask-image: radial-gradient(ellipse 56% 52% at 50% 49%, #000000 62%, rgba(0, 0, 0, 0.85) 75%, transparent 99%);
+}
+
+/* Hero-only glass lens text reveal: subtle frosted base strictly on desktop/laptop hover screens, crisp full ink on mobile */
+.hero-glass-base {
+  opacity: 1;
+  filter: none;
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+
+.hero-glass-reveal-layer {
+  display: none;
+}
+
+.hero-greeting-layer {
+  display: none;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .hero-glass-base {
+    opacity: 0;
+    filter: none;
+  }
+
+  .hero-greeting-layer {
+    display: flex;
+  }
+
+  .hero-greeting-layer[data-lens-active="true"] {
+    mask-image: radial-gradient(
+      circle var(--lens-radius, 132px) at var(--text-lens-x, -300px) var(--text-lens-y, -300px),
+      transparent 0%,
+      transparent 68%,
+      #000000 94%
+    );
+    -webkit-mask-image: radial-gradient(
+      circle var(--lens-radius, 132px) at var(--text-lens-x, -300px) var(--text-lens-y, -300px),
+      transparent 0%,
+      transparent 68%,
+      #000000 94%
+    );
+  }
+
+  .hero-glass-reveal-layer {
+    display: block;
+    mask-image: radial-gradient(
+      circle var(--lens-radius, 128px) at var(--text-lens-x, -300px) var(--text-lens-y, -300px),
+      #000000 0%,
+      #000000 72%,
+      transparent 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      circle var(--lens-radius, 128px) at var(--text-lens-x, -300px) var(--text-lens-y, -300px),
+      #000000 0%,
+      #000000 72%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glass-base {
+    opacity: 1;
+    filter: none;
+  }
+
+  .hero-glass-reveal-layer,
+  .hero-greeting-layer {
+    display: none;
+  }
+}
+
+/* Crystal-clear optical glass lens — zero blur inside lens so revealed text stays razor sharp */
+.hero-glass-cursor-lens {
+  background: radial-gradient(
+    circle at 30% 26%,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 252, 244, 0.14) 55%,
+    rgba(236, 196, 123, 0.08) 100%
+  );
+  backdrop-filter: brightness(1.06) contrast(1.08) saturate(1.18);
+  -webkit-backdrop-filter: brightness(1.06) contrast(1.08) saturate(1.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 18px 42px -12px rgba(122, 68, 18, 0.22),
+    inset 0 2px 12px rgba(255, 255, 255, 0.9),
+    inset 0 -6px 16px rgba(194, 94, 24, 0.14);
+}
+
+/* Talking-Tom style fox reaction keyframes (compositor-only transforms) */
+@keyframes fox-laugh {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
+  18% { transform: translate3d(0, -10px, 0) scale(1.05, 0.95) rotate(-4deg); }
+  36% { transform: translate3d(0, 2px, 0) scale(0.96, 1.04) rotate(4deg); }
+  54% { transform: translate3d(0, -11px, 0) scale(1.05, 0.96) rotate(-3deg); }
+  74% { transform: translate3d(0, 1px, 0) scale(0.98, 1.03) rotate(3deg); }
+}
+
+@keyframes fox-irritated {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  15% { transform: translate3d(-9px, -2px, 0) rotate(-6deg); }
+  30% { transform: translate3d(9px, -2px, 0) rotate(6deg); }
+  45% { transform: translate3d(-7px, 0, 0) rotate(-4.5deg); }
+  60% { transform: translate3d(7px, 0, 0) rotate(4.5deg); }
+  78% { transform: translate3d(-3px, 0, 0) rotate(-2deg); }
+}
+
+@keyframes fox-loved {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  30% { transform: translate3d(0, -6px, 0) scale(1.035) rotate(-2.5deg); }
+  65% { transform: translate3d(0, -4px, 0) scale(1.035) rotate(2.5deg); }
+}
+
+@keyframes fox-munch {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+  22% { transform: translate3d(0, 4px, 0) scale(1.05, 0.94); }
+  45% { transform: translate3d(0, -7px, 0) scale(0.97, 1.04); }
+  68% { transform: translate3d(0, 3px, 0) scale(1.04, 0.96); }
+}
+
+@keyframes fox-spin {
+  0% { transform: perspective(900px) rotateY(0deg) scale(1); }
+  45% { transform: perspective(900px) rotateY(180deg) translate3d(0, -14px, 0) scale(1.06); }
+  100% { transform: perspective(900px) rotateY(360deg) scale(1); }
+}
+
+@keyframes fox-proud {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(0, -8px, 0) scale(1.045); }
+}
+
+@keyframes float-particle {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.75); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(0, -56px, 0) scale(1.15); }
+}
+
+.anim-fox-laugh { animation: fox-laugh 680ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-fox-irritated { animation: fox-irritated 560ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-fox-loved { animation: fox-loved 720ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-fox-munch { animation: fox-munch 620ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-fox-spin { animation: fox-spin 760ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-fox-proud { animation: fox-proud 540ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-float-particle { animation: float-particle 1050ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes bee-wing-l {
+  0%, 100% { transform: rotate(-28deg) scaleY(1); }
+  50% { transform: rotate(-10deg) scaleY(0.68); }
+}
+
+@keyframes bee-wing-r {
+  0%, 100% { transform: rotate(28deg) scaleY(1); }
+  50% { transform: rotate(10deg) scaleY(0.68); }
+}
+
+.anim-bee-wing-l {
+  transform-origin: 13px 10px;
+  animation: bee-wing-l 95ms ease-in-out infinite;
+}
+
+.anim-bee-wing-r {
+  transform-origin: 15px 10px;
+  animation: bee-wing-r 95ms ease-in-out infinite;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .hero-bee-cursor-zone,
+  .hero-bee-cursor-zone a,
+  .hero-bee-cursor-zone button {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-fox-laugh,
+  .anim-fox-irritated,
+  .anim-fox-loved,
+  .anim-fox-munch,
+  .anim-fox-spin,
+  .anim-fox-proud,
+  .anim-float-particle,
+  .anim-bee-wing-l,
+  .anim-bee-wing-r {
+    animation: none;
+  }
+}
